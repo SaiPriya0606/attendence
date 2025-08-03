@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faculty Attendance Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      background: #e9f6ea;
+      border: 1px solid #c9e4cc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Faculty Attendance Calculator</h1>
+  <div class="container">
+    <label>Faculty Name:</label>
+    <input type="text" id="facultyName" value="Sai Priya">
+
+    <label>Department / Subject:</label>
+    <input type="text" id="department">
+
+    <label>Total Working Days:</label>
+    <input type="number" id="totalDays">
+
+    <label>Days Absent - Health Issues:</label>
+    <input type="number" id="healthAbsents">
+
+    <label>Days Absent - Functions:</label>
+    <input type="number" id="functionAbsents">
+
+    <label>Days Absent - Work/Official Duty:</label>
+    <input type="number" id="workAbsents">
+
+    <label>Days Absent - Joy/Pleasure:</label>
+    <input type="number" id="joyAbsents">
+
+    <label>Days Absent - With Permission:</label>
+    <input type="number" id="permissionAbsents">
+
+    <label>Late Arrivals:</label>
+    <input type="number" id="lateDays">
+
+    <label>Half Days:</label>
+    <input type="number" id="halfDays">
+
+    <button onclick="calculateAttendance()">Calculate Attendance</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateAttendance() {
+      const facultyName = document.getElementById('facultyName').value || 'N/A';
+      const department = document.getElementById('department').value || 'N/A';
+      const totalDays = parseInt(document.getElementById('totalDays').value) || 0;
+
+      const healthAbsents = parseInt(document.getElementById('healthAbsents').value) || 0;
+      const functionAbsents = parseInt(document.getElementById('functionAbsents').value) || 0;
+      const workAbsents = parseInt(document.getElementById('workAbsents').value) || 0;
+      const joyAbsents = parseInt(document.getElementById('joyAbsents').value) || 0;
+      const permissionAbsents = parseInt(document.getElementById('permissionAbsents').value) || 0;
+
+      const totalAbsents = healthAbsents + functionAbsents + workAbsents + joyAbsents + permissionAbsents;
+      const totalPresent = totalDays - totalAbsents;
+      const percentage = totalDays > 0 ? ((totalPresent / totalDays) * 100).toFixed(2) : 0;
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = `
+        <strong>Faculty Name:</strong> ${facultyName}<br>
+        <strong>Department:</strong> ${department}<br><br>
+        <strong>Total Days Present:</strong> ${totalPresent}<br>
+        <strong>Attendance Percentage:</strong> ${percentage}%<br>
+      `;
+    }
+  </script>
+
+</body>
+</html>
